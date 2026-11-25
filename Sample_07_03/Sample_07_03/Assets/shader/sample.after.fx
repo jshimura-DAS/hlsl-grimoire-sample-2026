@@ -183,7 +183,7 @@ float CalcDiffuseFromFresnel(float3 N, float3 L, float3 V)
 
     // 法線と光源への方向に依存する拡散反射率と、法線と視点ベクトルに依存する拡散反射率を
     // 乗算して最終的な拡散反射率を求めている。PIで除算しているのは正規化を行うため
-    return (FL*FV * energyFactor);
+    return (FL * FV * energyFactor);
 }
 
 /// <summary>
