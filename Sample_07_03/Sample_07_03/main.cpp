@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "system/system.h"
+#include "glasscubeGenerator.h"
 
 const int NUM_DIRECTIONAL_LIGHT = 4; // ディレクションライトの数
 
@@ -35,6 +36,7 @@ enum
     Monster,
     Human,
     Lantern,
+    GlassCube,
     Num
 };
 
@@ -99,8 +101,10 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
     initData.m_tkmFilePath = "Assets/modelData/lantern.tkm";
     models[Lantern].Init(initData);
 
+    CreateGlassCubeTkmFile();
+	initData.m_tkmFilePath = "Assets/modelData/glasscube.tkm";
+	models[GlassCube].Init(initData);
     Vector3 pos, scale;
-
 
     dispSettings[Monster].cameraPos = { 0.0f, 85.0f, 50.0f };
     dispSettings[Monster].cameraTarget = { 0.0f, 85.0f, 0.0f };
@@ -108,6 +112,8 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
     dispSettings[Human].cameraTarget = { 0.0f, 160.0f, 0.0f };
     dispSettings[Lantern].cameraPos = { 0.0f, 50.0f, 120.0f };
     dispSettings[Lantern].cameraTarget = { 0.0f, 50.0f, 0.0f };
+    dispSettings[GlassCube].cameraPos = { 0.0f, 50.0f, 120.0f };
+    dispSettings[GlassCube].cameraTarget = { 0.0f, 50.0f, 0.0f };
 
     //////////////////////////////////////
     // 初期化を行うコードを書くのはここまで！！！
