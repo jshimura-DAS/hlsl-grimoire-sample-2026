@@ -47,9 +47,9 @@ void CreateGlassCubeTkmFile()
     };
 
     // ハードコードされたマップデータのファイル名
-    std::string albedoMapName = "Shield_albedo.DDS";
-    std::string specularMapName = "Shield_normal.DDS";
-    std::string normalMapName = "Shield_normal.DDSS";
+    std::string albedoMapName = "Muro_head_dm.DDS";
+    std::string specularMapName = "";
+    std::string normalMapName = "normal_test.png";
     std::string reflectionMapName = "";
     std::string refractionMapName = "";
 
