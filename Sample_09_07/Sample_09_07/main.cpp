@@ -54,6 +54,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
     //////////////////////////////////////
     auto& renderContext = g_graphicsEngine->GetRenderContext();
 
+    float f = 0.0f;
     // ここからゲームループ
     while (DispatchWindowMessage())
     {
@@ -64,12 +65,16 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
         // ここから絵を描くコードを記述する
         //////////////////////////////////////
         // ワイプサイズを増やして少しずつワイプさせる
+        // f += 0.2f;
+		// monochromeRate = (sinf(f+f*f) + 1.0f) * 0.5f; // 0.0～1.0の範囲で変化する
+        
         monochromeRate += 0.01f;
+
         if (monochromeRate > 1.0f)
         {
             monochromeRate = 1.0f;
         }
-
+        
         // スプライトのドローコールを実行する
         test2D.Draw(renderContext);
 

@@ -10,6 +10,7 @@ cbuffer cb : register(b0)
 
 cbuffer WipeCB : register(b1)
 {
+    float2 center;
     float wipeSize;        //ワイプサイズ
 };
 
@@ -41,8 +42,11 @@ float4 PSMain(PSInput In) : SV_Target0
     float4 color = colorTexture.Sample(Sampler, In.uv);
 
     // step-1 画面の中央からこのピクセルに向かって伸びるベクトルを計算する
-
+    //float2 posFromCenter = In.uv - float2(0.5f, 0.5f);
+    float2 posFromCenter = In.pos.xy - center;
+    
     // step-2 画面の中央からの距離とwipeSizeを利用してピクセルキル
+    clip(length(posFromCenter) - wipeSize);
 
     return color;
 }

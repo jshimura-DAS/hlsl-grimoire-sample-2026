@@ -38,9 +38,16 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
     spriteInitData.m_width = FRAME_BUFFER_W;
     spriteInitData.m_height = FRAME_BUFFER_H;
     // ワイプサイズ
-    float wipeSize = 0;
-    spriteInitData.m_expandConstantBuffer = &wipeSize;
-    spriteInitData.m_expandConstantBufferSize = sizeof(wipeSize);
+	struct WipeCB
+	{
+		Vector2 center;
+        float wipeSize;
+	};
+	WipeCB wipeCB;
+    wipeCB.center = Vector2(640.0f, 360.0f);
+    wipeCB.wipeSize = 0;
+    spriteInitData.m_expandConstantBuffer = &wipeCB;
+    spriteInitData.m_expandConstantBufferSize = sizeof(wipeCB);
 
     // Spriteクラスのオブジェクトを定義して初期化する
     Sprite test2D;
@@ -62,7 +69,8 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
         // ここから絵を描くコードを記述する
         //////////////////////////////////////
         //ワイプサイズを増やして少しずつワイプさせる
-        wipeSize += 5.0f;
+        wipeCB.wipeSize += 5.0f;
+		// wipeCB.center = Vector2(wipeCB.wipeSize*2, 360.0f);
 
         // スプライトのドローコールを実行する
         test2D.Draw(renderContext);

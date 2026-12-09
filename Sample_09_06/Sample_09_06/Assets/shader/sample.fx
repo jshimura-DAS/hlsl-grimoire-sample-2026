@@ -41,6 +41,22 @@ float4 PSMain(PSInput In) : SV_Target0
     float4 color = colorTexture.Sample(Sampler, In.uv);
 
     // step-1 チェッカーボードワイプを実装する
-
+    // 1.ピクセルのy座標を128で割って小数部分を切り捨て、行番号を求める
+    float t = floor(In.pos.y / 128.0f);
+    
+    //2.行番号を２で割った余りを求める
+    t = fmod(t, 2.0f);
+    
+    // 奇数業ならばX座標を64ずらして、縦じまのワイプの処理を行う
+    //t = (int) fmod(In.pos.x + 64.0f * t, 128.0f);
+    
+    float2 center = float2(
+        floor(In.pos.x / 128.0f) * 128.0f+64.0f,
+        floor(In.pos.y / 128.0f) * 128.0f+64.0f
+    );
+    
+    t = distance(In.pos.xy, center);
+    // clip(t - wipeSize);
+    color.r *= t/wipeSize;
     return color;
 }

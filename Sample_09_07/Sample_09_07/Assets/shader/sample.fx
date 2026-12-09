@@ -41,6 +41,13 @@ float4 PSMain(PSInput In) : SV_Target0
     float4 color = colorTexture.Sample(Sampler, In.uv);
 
     // step-1 画像を徐々にモノクロに変化させていく
+    // ピクセルの明るさを計算する
+    float Y = dot(color.rgb, float3(0.299f, 0.587f, 0.114f));
+
+    Y = (color.r + color.g + color.b) / 3.0f;
+    
+    // モノクロに変化させる
+    color.rgb = lerp(color.rgb, float3(Y, Y, Y), monochromeRate);
 
     return color;
 }

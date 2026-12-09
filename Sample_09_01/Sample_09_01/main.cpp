@@ -25,6 +25,30 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
     //////////////////////////////////////
 
     // step-1 ワイプ演出を行うSpriteの初期化。
+	// 先ずはSpriteクラスの初期化を行う。
+	SpriteInitData spriteInitData;
+
+    // テクスチャのファイルパスを指定
+	spriteInitData.m_ddsFilePath[0] = "Assets/image/test.dds";
+
+    // シェーダーファイルのパスを指定
+    spriteInitData.m_fxFilePath = "Assets/shader/Sample.fx";
+
+    // スプライトの幅と高さを指定
+	spriteInitData.m_width = 1280.0f;
+	spriteInitData.m_height = 720.0f;
+
+    // 【注目】定数バッファーとして贈るワイプサイズのパラメーター
+	float wipeSize = 0.0f;
+	spriteInitData.m_expandConstantBuffer = &wipeSize;
+	spriteInitData.m_expandConstantBufferSize = sizeof(wipeSize);
+
+	// Spriteクラスの初期化
+    Sprite test2D;
+
+	// 初期化
+	test2D.Init(spriteInitData);
+
 
     //////////////////////////////////////
     // 初期化を行うコードを書くのはここまで！！！
@@ -42,8 +66,10 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
         //////////////////////////////////////
 
         // step-2 ワイプサイズを増やして少しずつワイプさせる。
+        wipeSize = int(wipeSize + 5.0f)%int(spriteInitData.m_width);
 
         // step-3 スプライトのドローコールを実行する
+		test2D.Draw(renderContext);
 
         //////////////////////////////////////
         //絵を描くコードを書くのはここまで！！！
